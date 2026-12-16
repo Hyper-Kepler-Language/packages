@@ -20,6 +20,14 @@ systems = ["windows-x64", "linux-x64", "linux-arm64"]
 needs = []
 examples = ["examples/roundtrip"]
 
+[sdl3]
+repository = "https://github.com/Hyper-Kepler-Language/common-sdl3"
+version = "0.1.0"
+description = "SDL 3: windows, rendering and input"
+systems = ["windows-x64", "linux-x64", "linux-arm64"]
+needs = ["SDL3"]
+examples = ["examples/bounce"]
+
 [raylib]
 repository = "https://github.com/Hyper-Kepler-Language/common-raylib"
 version = "0.1.0"

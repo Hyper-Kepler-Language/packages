@@ -10,3 +10,6 @@
 [submodule "windows"]
 	path = windows
 	url = https://github.com/Hyper-Kepler-Language/common-windows
+[submodule "sdl3"]
+	path = sdl3
+	url = https://github.com/Hyper-Kepler-Language/common-sdl3
