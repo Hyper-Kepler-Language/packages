@@ -38,14 +38,14 @@ jobs:
       - name: Install hkl (Linux)
         if: runner.os == 'Linux'
         run: |
-          curl -fsSL https://hyper-kepler-language.github.io/install.sh | sh
+          curl -fsSL https://hkl.sh/install.sh | sh
           echo "$HOME/.hkl/bin" >> "$GITHUB_PATH"
 
       - name: Install hkl (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          irm https://hyper-kepler-language.github.io/install.ps1 | iex
+          irm https://hkl.sh/install.ps1 | iex
           Add-Content $env:GITHUB_PATH (Join-Path $env:LOCALAPPDATA 'hkl\bin')
 
       - name: Check every package, run the examples that need nothing installed
