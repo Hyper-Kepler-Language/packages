@@ -1,0 +1,12 @@
+[submodule "sqlite3"]
+	path = sqlite3
+	url = https://github.com/Hyper-Kepler-Language/common-sqlite3
+[submodule "zlib"]
+	path = zlib
+	url = https://github.com/Hyper-Kepler-Language/common-zlib
+[submodule "raylib"]
+	path = raylib
+	url = https://github.com/Hyper-Kepler-Language/common-raylib
+[submodule "windows"]
+	path = windows
+	url = https://github.com/Hyper-Kepler-Language/common-windows
