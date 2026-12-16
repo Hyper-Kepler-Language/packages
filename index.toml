@@ -1,0 +1,45 @@
+# The packages of this repository. Each is the submodule of the same name, pinned to
+# the tag `v<version>` of its repository; CI checks both.
+#
+# systems: the systems the package has a raw layer for (or works on).
+# needs:   a C library that must be installed on the system, if any.
+
+[sqlite3]
+repository = "https://github.com/Hyper-Kepler-Language/common-sqlite3"
+version = "0.1.0"
+description = "SQLite 3.55, built from source"
+systems = ["windows-x64", "linux-x64", "linux-arm64"]
+needs = []
+examples = ["examples/planets"]
+
+[zlib]
+repository = "https://github.com/Hyper-Kepler-Language/common-zlib"
+version = "0.1.0"
+description = "zlib 1.4 compression, built from source"
+systems = ["windows-x64", "linux-x64", "linux-arm64"]
+needs = []
+examples = ["examples/roundtrip"]
+
+[sdl3]
+repository = "https://github.com/Hyper-Kepler-Language/common-sdl3"
+version = "0.1.0"
+description = "SDL 3: windows, rendering and input"
+systems = ["windows-x64", "linux-x64", "linux-arm64"]
+needs = ["SDL3"]
+examples = []
+
+[raylib]
+repository = "https://github.com/Hyper-Kepler-Language/common-raylib"
+version = "0.1.0"
+description = "raylib: games and graphics"
+systems = ["windows-x64", "linux-x64", "linux-arm64"]
+needs = ["raylib"]
+examples = []
+
+[windows]
+repository = "https://github.com/Hyper-Kepler-Language/common-windows"
+version = "0.1.0"
+description = "The Windows API"
+systems = ["windows-x64"]
+needs = []
+examples = []

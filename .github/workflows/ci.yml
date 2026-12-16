@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # A new release of hkl: every package is built with it.
+  repository_dispatch:
+    types: [release]
+
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Every package is pinned to its tag
+        run: python3 .github/check_index.py
+
+  build:
+    needs: index
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: windows-latest, system: windows-x64 }
+          - { runner: ubuntu-24.04, system: linux-x64 }
+          - { runner: ubuntu-24.04-arm, system: linux-arm64 }
+    runs-on: ${{ matrix.runner }}
+    name: ${{ matrix.system }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Install hkl (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL https://hyper-kepler-language.github.io/install.sh | sh
+          echo "$HOME/.hkl/bin" >> "$GITHUB_PATH"
+
+      - name: Install hkl (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          irm https://hyper-kepler-language.github.io/install.ps1 | iex
+          Add-Content $env:GITHUB_PATH (Join-Path $env:LOCALAPPDATA 'hkl\bin')
+
+      - name: Check every package, run the examples that need nothing installed
+        shell: bash
+        run: |
+          python=python3; command -v python3 >/dev/null || python=python
+          status=0
+          while read -r name example; do
+            echo "::group::$name ${example}"
+            ( cd "$name" && hklc check lib.hkl ) || status=1
+            if [ "$example" != "-" ]; then
+              ( cd "$name/$example" && hklc run main.hkl ) || status=1
+            fi
+            echo "::endgroup::"
+          done < <($python .github/check_index.py --matrix ${{ matrix.system }} | tr -d '\r')
+          exit $status
