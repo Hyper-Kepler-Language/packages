@@ -6,7 +6,7 @@
 
 [sqlite3]
 repository = "https://github.com/Hyper-Kepler-Language/common-sqlite3"
-version = "0.1.0"
+version = "0.1.1"
 description = "SQLite 3.55, built from source"
 systems = ["windows-x64", "linux-x64", "linux-arm64"]
 needs = []
@@ -14,7 +14,7 @@ examples = ["examples/planets"]
 
 [zlib]
 repository = "https://github.com/Hyper-Kepler-Language/common-zlib"
-version = "0.1.0"
+version = "0.1.1"
 description = "zlib 1.4 compression, built from source"
 systems = ["windows-x64", "linux-x64", "linux-arm64"]
 needs = []
@@ -22,7 +22,7 @@ examples = ["examples/roundtrip"]
 
 [sdl3]
 repository = "https://github.com/Hyper-Kepler-Language/common-sdl3"
-version = "0.1.0"
+version = "0.1.1"
 description = "SDL 3: windows, rendering and input"
 systems = ["windows-x64", "linux-x64", "linux-arm64"]
 needs = ["SDL3"]
@@ -30,7 +30,7 @@ examples = ["examples/bounce"]
 
 [raylib]
 repository = "https://github.com/Hyper-Kepler-Language/common-raylib"
-version = "0.1.0"
+version = "0.1.1"
 description = "raylib: games and graphics"
 systems = ["windows-x64", "linux-x64", "linux-arm64"]
 needs = ["raylib"]
