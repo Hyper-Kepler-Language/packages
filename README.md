@@ -7,7 +7,8 @@ of it. `index.toml` lists them, with the version each is pinned to.
 | Package | What it is | Systems | Needs |
 |---|---|---|---|
 | [`sqlite3`](https://github.com/Hyper-Kepler-Language/common-sqlite3) | SQLite 3.55 | windows-x64, linux-x64, linux-arm64 | nothing: built from source |
-| [`zlib`](https://github.com/Hyper-Kepler-Language/common-zlib) | zlib 1.4 compression | windows-x64, linux-x64, linux-arm64 | nothing: built from source |
+| [`zlib`](https://github.com/Hyper-Kepler-Language/common-zlib) | zlib 1.4 compression at a chosen level, CRC-32 and Adler-32 | windows-x64, linux-x64, linux-arm64 | nothing: built from source |
+| [`crypto`](https://github.com/Hyper-Kepler-Language/common-crypto) | hashes, HMAC, HKDF, Argon2id, XChaCha20-Poly1305, X25519, Ed25519, random bytes (Monocypher) | windows-x64, linux-x64, linux-arm64 | nothing: built from source |
 | [`sdl3`](https://github.com/Hyper-Kepler-Language/common-sdl3) | SDL 3: windows, rendering, input | windows-x64, linux-x64, linux-arm64 | the SDL3 library |
 | [`raylib`](https://github.com/Hyper-Kepler-Language/common-raylib) | raylib: games and graphics | windows-x64, linux-x64, linux-arm64 | the raylib library |
 | [`windows`](https://github.com/Hyper-Kepler-Language/common-windows) | the Windows API | windows-x64 | Windows |

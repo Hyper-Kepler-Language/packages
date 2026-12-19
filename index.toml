@@ -43,3 +43,11 @@ description = "The Windows API"
 systems = ["windows-x64"]
 needs = []
 examples = ["examples/system"]
+
+[crypto]
+repository = "https://github.com/Hyper-Kepler-Language/common-crypto"
+version = "0.1.0"
+description = "Cryptography over Monocypher 4.0.3: SHA-256/512, BLAKE2b, HMAC, HKDF, Argon2id, XChaCha20-Poly1305, X25519, Ed25519, random bytes"
+systems = ["windows-x64", "linux-x64", "linux-arm64"]
+needs = []
+examples = ["examples/secrets"]

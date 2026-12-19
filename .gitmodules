@@ -13,3 +13,6 @@
 [submodule "sdl3"]
 	path = sdl3
 	url = https://github.com/Hyper-Kepler-Language/common-sdl3
+[submodule "crypto"]
+	path = crypto
+	url = https://github.com/Hyper-Kepler-Language/common-crypto
