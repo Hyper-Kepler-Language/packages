@@ -14,8 +14,8 @@ examples = ["examples/planets"]
 
 [zlib]
 repository = "https://github.com/Hyper-Kepler-Language/common-zlib"
-version = "0.1.1"
-description = "zlib 1.4 compression, built from source"
+version = "0.1.2"
+description = "zlib 1.4 compression at a chosen level, and the checksums CRC-32 and Adler-32, built from source"
 systems = ["windows-x64", "linux-x64", "linux-arm64"]
 needs = []
 examples = ["examples/roundtrip"]
